@@ -1,7 +1,5 @@
 package cz.wrent.advent
 
-import kotlin.math.absoluteValue
-
 fun main() {
     println(Day1.partOne(input))
     println(Day1.partTwo(input))
@@ -24,15 +22,6 @@ object Day1 {
         val data = input.lines().map { it.parse() }
         return data.groupBy { it }.map { (key, value) -> (key to value.size) }.sortedByDescending { it.second }
             .map { it.first }
-    }
-
-    fun Int.move(direction: Direction, steps: Int): Pair<Int, Int> = when (direction) {
-        Direction.RIGHT -> this + steps
-        Direction.LEFT -> this - steps
-    }.let { it.mod(100) to (it / 100).let { c -> if (it < 0 || (direction == Direction.LEFT && it == 0)) c.absoluteValue + (if (this == 0) 0 else 1) else c } }
-
-    enum class Direction {
-        RIGHT, LEFT,
     }
 
     private fun String.parse(): Int = toInt()
