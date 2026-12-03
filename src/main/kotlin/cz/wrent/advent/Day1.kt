@@ -26,19 +26,6 @@ object Day1 {
             .map { it.first }
     }
 
-//    fun partTwo(input: String): Long {
-//        val directions = input.lines().map { it.parse() }
-//        val current = 50
-//        var cnt = 0L
-//        directions.fold(current) { acc, (direction, steps) ->
-//            val next = acc.move(direction, steps)
-//            println("$direction$steps -> $next")
-//            cnt += next.second
-//            next.first
-//        }
-//        return cnt
-//    }
-
     fun Int.move(direction: Direction, steps: Int): Pair<Int, Int> = when (direction) {
         Direction.RIGHT -> this + steps
         Direction.LEFT -> this - steps
